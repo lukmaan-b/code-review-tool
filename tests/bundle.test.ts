@@ -45,7 +45,7 @@ test('the installed skill works by itself, away from this project', { skip: !exi
 
   // Every file of the app comes back exactly as it was built.
   const dist = fileURLToPath(new URL('../dist/', import.meta.url))
-  if (statSync(join(built, 'review.mjs')).mtimeMs > statSync(join(dist, 'index.html')).mtimeMs) {
+  if (existsSync(join(dist, 'index.html')) && statSync(join(built, 'review.mjs')).mtimeMs > statSync(join(dist, 'index.html')).mtimeMs) {
     assert.equal(page, readFileSync(join(dist, 'index.html'), 'utf8'))
     for (const name of readdirSync(join(dist, 'assets'))) {
       const sent = await fetch(new URL(`/assets/${name}`, url))

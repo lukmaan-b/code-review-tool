@@ -64,7 +64,7 @@ git clone https://github.com/vuejs/core fixtures/vue-core
 
 | Command | What it does |
 |---|---|
-| `npm run verify` | Lint, tests, types and the production build |
+| `npm run verify` | Lint, types, the production build and tests |
 | `npm run open -- <path>` | Opens a folder, a file or `file:line` in the built app |
 | `npm run build:skill` | Builds the app and puts it into `skills/code-review-tool/review.mjs`. Run it before committing a change to the app |
 | `npm run preview` | Serves `dist` at http://localhost:5261 |

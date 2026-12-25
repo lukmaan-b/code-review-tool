@@ -19,7 +19,7 @@
     "build:skill": "npm run build && node scripts/build-skill.mjs",
     "build:git": "node scripts/build-git.mjs",
     "build:measure": "vite build --mode measure",
-    "verify": "npm run lint && npm test && npm run build"
+    "verify": "npm run lint && npm run build && npm test"
   },
   "devDependencies": {
     "@stylexjs/unplugin": "^0.19.2",
