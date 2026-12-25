@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The tests compare results with Git's own on this repo. A fixed commit keeps them repeatable.
+  VUE_COMMIT: 20e2eef27b04b2a2195c8cadffd3f7b00631512d
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Get the test project, with its history
+        run: |
+          git clone --quiet https://github.com/vuejs/core fixtures/vue-core
+          git -C fixtures/vue-core checkout --quiet -B main "$VUE_COMMIT"
+      - run: npm run verify
+      - run: node scripts/build-skill.mjs
+      - run: node --test tests/bundle.test.ts
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  pages:
+    needs: app
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  git-reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - run: npm run test:git
+      # The built file is kept in the repo. Its bytes depend on the compiler, so this only checks that it builds.
+      - run: npm run build:git

@@ -1,0 +1,5 @@
+# Keep line endings as they are stored, because the tests compare exact text.
+* text=auto eol=lf
+*.wasm binary
+skills/code-review-tool/review.mjs linguist-generated -diff
+skills/code-review-tool/LICENSES.txt linguist-generated
