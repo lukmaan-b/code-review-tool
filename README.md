@@ -98,3 +98,7 @@ X-Content-Type-Options: nosniff
 | `cli` | The skill's script and the local server |
 | `skills/code-review-tool` | The skill people install. `review.mjs` and `LICENSES.txt` are built, not edited |
 | `crates/git` | The Git reader, in Rust |
+
+## Licence
+
+[MIT](LICENSE). The libraries inside the app keep their own licences, listed in [LICENSES.txt](skills/code-review-tool/LICENSES.txt).

@@ -68,5 +68,5 @@ function licences() {
   }
   for (const name of [...Object.keys(lock[''].dependencies), '@typescript/typescript-wasip1-wasm']) visit(name, '')
   parts.push(`In the Git reader:\n\n${readFileSync(join(root, 'crates/git/LICENSES.txt'), 'utf8').trim()}`)
-  return `Code review tool contains the following.\n\n${parts.sort().join(`\n\n${'-'.repeat(80)}\n\n`)}\n`
+  return `Code review tool\n\n${readFileSync(join(root, 'LICENSE'), 'utf8').trim()}\n\n${'-'.repeat(80)}\n\nIt contains the following.\n\n${parts.sort().join(`\n\n${'-'.repeat(80)}\n\n`)}\n`
 }
